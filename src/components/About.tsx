@@ -39,7 +39,7 @@ export function About({ content }: AboutProps) {
     <section
       id="sobre"
       aria-labelledby="about-heading"
-      className="border-t border-white/10 py-20 sm:py-24"
+      className="border-t border-white/10 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader eyebrow={content.eyebrow} title={content.title} titleId="about-heading" />
@@ -50,7 +50,7 @@ export function About({ content }: AboutProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45 }}
-            className="space-y-4 text-base leading-relaxed text-zinc-300 lg:col-span-7"
+            className="min-w-0 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base lg:col-span-7"
           >
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -62,7 +62,7 @@ export function About({ content }: AboutProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="glass-card flex flex-col justify-between rounded-2xl border border-sky-400/20 p-6 lg:col-span-5"
+            className="glass-card flex min-w-0 flex-col justify-between rounded-2xl border border-sky-400/20 p-5 sm:p-6 lg:col-span-5"
           >
             <div>
               <div className="inline-flex items-center gap-2 rounded-lg border border-sky-400/25 bg-sky-500/10 px-3 py-1.5 font-mono text-xs font-medium text-sky-300">
@@ -82,9 +82,10 @@ export function About({ content }: AboutProps) {
         </div>
 
         {/* 3 Pillars Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {content.pillars.map((pillar, index) => {
             const styles = ACCENT_STYLES[pillar.accent];
+            const tabletSpan = index === 2 ? 'md:col-span-2 lg:col-span-1' : '';
             return (
               <motion.article
                 key={pillar.id}
@@ -92,7 +93,7 @@ export function About({ content }: AboutProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
-                className={`glass-card group flex flex-col justify-between rounded-2xl border border-white/10 p-6 transition-all duration-300 ${styles.borderHover}`}
+                className={`glass-card group flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 p-5 transition-all duration-300 sm:p-6 ${styles.borderHover} ${tabletSpan}`}
               >
                 <div>
                   <div

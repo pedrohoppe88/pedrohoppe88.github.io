@@ -25,7 +25,7 @@ export function Hero({ lang, content }: HeroProps) {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28"
     >
       {/* Ambient background glow + subtle engineering grid */}
       <div
@@ -41,42 +41,42 @@ export function Hero({ lang, content }: HeroProps) {
         className="pointer-events-none absolute top-16 right-1/6 h-80 w-80 rounded-full bg-indigo-500/10 blur-[120px]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Left Column */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
-          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
-            <span className="relative flex h-2 w-2 shrink-0">
+          <div className="inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium leading-snug text-emerald-300 sm:items-center sm:rounded-full">
+            <span className="relative mt-1 flex h-2 w-2 shrink-0 sm:mt-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="truncate">{content.statusBadge}</span>
+            <span>{content.statusBadge}</span>
           </div>
 
-          <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-zinc-400">
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400 sm:text-xs sm:tracking-[0.18em]">
             {PROFILE_LINKS.fullName}
           </p>
 
           <h1
             id="hero-heading"
-            className="mt-3 text-3xl font-extrabold leading-[1.12] tracking-tight text-zinc-50 sm:text-5xl lg:text-[3.1rem]"
+            className="mt-3 text-[1.85rem] font-extrabold leading-[1.15] tracking-tight text-zinc-50 sm:text-4xl md:text-5xl lg:text-[3.1rem]"
           >
             {content.headline}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:mt-5 sm:text-lg">
             {content.subheadline}
           </p>
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <a
               href="#projetos"
-              className="group inline-flex items-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-sky-500/20 transition-all hover:bg-sky-300"
+              className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-sky-400 px-5 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-sky-500/20 transition-all hover:bg-sky-300 sm:w-auto"
             >
               <span>{content.primaryCta}</span>
               <ArrowRight
@@ -87,7 +87,7 @@ export function Hero({ lang, content }: HeroProps) {
 
             <a
               href="#contato"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.08] sm:w-auto"
             >
               <span>{content.secondaryCta}</span>
             </a>
@@ -137,11 +137,11 @@ export function Hero({ lang, content }: HeroProps) {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: 'easeOut' }}
-          className="lg:col-span-5"
+          className="min-w-0 lg:col-span-5"
         >
           <div className="glass-card relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/60">
             {/* Terminal Top Bar */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.02] px-3.5 py-2.5 sm:px-4 sm:py-3">
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
@@ -178,11 +178,11 @@ export function Hero({ lang, content }: HeroProps) {
               </div>
             </div>
 
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               {/* Command line */}
-              <div className="flex items-center gap-2 rounded-lg border border-white/5 bg-black/50 px-3 py-2 font-mono text-xs text-zinc-300">
+              <div className="flex min-w-0 items-center gap-2 rounded-lg border border-white/5 bg-black/50 px-3 py-2 font-mono text-[11px] text-zinc-300 sm:text-xs">
                 <Terminal className="h-3.5 w-3.5 shrink-0 text-sky-400" aria-hidden="true" />
-                <span className="truncate">
+                <span className="min-w-0 truncate">
                   {activeTab === 'benchmark'
                     ? content.terminal.commandBenchmark
                     : content.terminal.commandPipeline}
@@ -192,10 +192,10 @@ export function Hero({ lang, content }: HeroProps) {
               {activeTab === 'benchmark' ? (
                 <div className="mt-4 space-y-4">
                   {/* Latency Reduction Hero Box */}
-                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-4">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-3.5 sm:p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-300">
-                        <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Zap className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         http_req_duration p(95)
                       </span>
                       <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
@@ -203,12 +203,12 @@ export function Hero({ lang, content }: HeroProps) {
                       </span>
                     </div>
 
-                    <div className="mt-3 flex items-baseline gap-3 font-mono">
-                      <span className="text-sm text-zinc-500 line-through">
+                    <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono">
+                      <span className="text-xs text-zinc-500 line-through sm:text-sm">
                         {content.terminal.metricBefore}
                       </span>
                       <span className="text-zinc-500">→</span>
-                      <span className="text-2xl font-bold text-emerald-300">
+                      <span className="text-xl font-bold text-emerald-300 sm:text-2xl">
                         {content.terminal.metricAfter}
                       </span>
                     </div>
@@ -225,14 +225,14 @@ export function Hero({ lang, content }: HeroProps) {
                   </div>
 
                   {/* Telemetry Mini Grid */}
-                  <div className="grid grid-cols-2 gap-3 font-mono">
+                  <div className="grid grid-cols-1 gap-2.5 font-mono min-[360px]:grid-cols-2 sm:gap-3">
                     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
                       <p className="text-[11px] text-zinc-400">{content.terminal.vusLabel}</p>
-                      <p className="mt-1 text-lg font-bold text-zinc-100">200 VUs</p>
+                      <p className="mt-1 text-base font-bold text-zinc-100 sm:text-lg">200 VUs</p>
                     </div>
                     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
                       <p className="text-[11px] text-zinc-400">{content.terminal.errorRateLabel}</p>
-                      <p className="mt-1 text-lg font-bold text-emerald-400">0.00%</p>
+                      <p className="mt-1 text-base font-bold text-emerald-400 sm:text-lg">0.00%</p>
                     </div>
                     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
                       <p className="text-[11px] text-zinc-400">{content.terminal.checksLabel}</p>
@@ -244,7 +244,7 @@ export function Hero({ lang, content }: HeroProps) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-400">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-400">
                     <span className="inline-flex items-center gap-1.5">
                       <Activity className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
                       InfluxDB → Grafana Live
@@ -278,17 +278,19 @@ export function Hero({ lang, content }: HeroProps) {
                   ].map((step) => (
                     <div
                       key={step.stage}
-                      className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-2.5"
+                      className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5 sm:px-3.5"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex min-w-0 items-center gap-2">
                         <CheckCircle2
                           className="h-4 w-4 shrink-0 text-emerald-400"
                           aria-hidden="true"
                         />
-                        <span className="text-zinc-200">{step.stage}</span>
+                        <span className="break-words text-[11px] text-zinc-200 sm:text-xs">
+                          {step.stage}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-zinc-500">{step.duration}</span>
+                      <div className="flex shrink-0 items-center gap-2">
+                        <span className="hidden text-zinc-500 sm:inline">{step.duration}</span>
                         <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
                           {step.status}
                         </span>
@@ -296,9 +298,9 @@ export function Hero({ lang, content }: HeroProps) {
                     </div>
                   ))}
 
-                  <div className="mt-3 flex items-center justify-between rounded-xl border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-2.5 text-[11px] text-indigo-200">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-2.5 text-[11px] text-indigo-200">
                     <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheck className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-indigo-300" aria-hidden="true" />
                       {lang === 'pt'
                         ? 'Quality Gate aprovado para produção'
                         : 'Quality Gate approved for production'}

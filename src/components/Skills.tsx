@@ -45,7 +45,7 @@ export function Skills({ content }: SkillsProps) {
     <section
       id="stack"
       aria-labelledby="stack-heading"
-      className="border-t border-white/10 bg-white/[0.01] py-20 sm:py-24"
+      className="border-t border-white/10 bg-white/[0.01] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -56,9 +56,10 @@ export function Skills({ content }: SkillsProps) {
         />
 
         {/* Categorized Tech Stack Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {content.categories.map((category, index) => {
             const styles = CATEGORY_STYLES[category.accent];
+            const tabletSpan = index === 2 ? 'md:col-span-2 lg:col-span-1' : '';
             return (
               <motion.article
                 key={category.id}
@@ -66,7 +67,7 @@ export function Skills({ content }: SkillsProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
-                className={`glass-card rounded-2xl border border-white/10 p-6 transition-colors ${styles.borderHover}`}
+                className={`glass-card min-w-0 rounded-2xl border border-white/10 p-5 transition-colors sm:p-6 ${styles.borderHover} ${tabletSpan}`}
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -115,7 +116,7 @@ export function Skills({ content }: SkillsProps) {
             {content.education.map((item) => (
               <article
                 key={item.id}
-                className="glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-5 transition-colors hover:border-white/20"
+                className="glass-card flex min-w-0 flex-col justify-between rounded-2xl border border-white/10 p-5 transition-colors hover:border-white/20"
               >
                 <div>
                   <div className="flex items-center gap-2.5">

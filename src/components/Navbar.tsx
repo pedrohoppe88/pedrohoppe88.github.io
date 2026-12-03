@@ -62,21 +62,21 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
       >
         <a
           href="#top"
-          className="group inline-flex items-center gap-2.5 rounded-lg py-1 pr-2 text-zinc-100 transition-colors hover:text-white"
+          className="group inline-flex min-w-0 items-center gap-2 rounded-lg py-1 pr-2 text-zinc-100 transition-colors hover:text-white sm:gap-2.5"
           aria-label="Pedro Hoppe — Início"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 font-mono text-xs font-bold tracking-tight text-sky-300 transition-colors group-hover:border-sky-400/60 group-hover:bg-sky-500/20">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 font-mono text-xs font-bold tracking-tight text-sky-300 transition-colors group-hover:border-sky-400/60 group-hover:bg-sky-500/20">
             PH.
           </span>
-          <span className="font-mono text-sm font-semibold tracking-tight text-zinc-200">
+          <span className="truncate font-mono text-xs font-semibold tracking-tight text-zinc-200 sm:text-sm">
             <span className="text-sky-400">&lt;</span>
             PedroHoppe
             <span className="text-zinc-500"> /&gt;</span>
           </span>
         </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        {/* Desktop Links (lg+ to avoid crowding on 768px tablets) */}
+        <ul className="hidden items-center gap-1 lg:flex">
           {content.items.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -111,7 +111,7 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
             aria-label={
               lang === 'pt' ? 'Switch language to English' : 'Mudar idioma para Português'
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-sky-400/40 hover:bg-white/[0.06] hover:text-white"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 font-mono text-xs font-medium text-zinc-300 transition-colors hover:border-sky-400/40 hover:bg-white/[0.06] hover:text-white"
           >
             <Globe className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
             <span>{lang === 'pt' ? 'PT-BR' : 'EN'}</span>
@@ -121,7 +121,7 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
             href={PROFILE_LINKS.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 text-sm font-semibold text-sky-300 transition-all hover:border-sky-400/60 hover:bg-sky-500/20 hover:text-white sm:inline-flex"
+            className="hidden min-h-9 items-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-3.5 py-1.5 text-sm font-semibold text-sky-300 transition-all hover:border-sky-400/60 hover:bg-sky-500/20 hover:text-white sm:inline-flex"
           >
             <GitHubIcon className="h-4 w-4" />
             <span>{content.githubCta}</span>
@@ -133,7 +133,7 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? content.closeMenuLabel : content.openMenuLabel}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:text-white md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:text-white lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -153,15 +153,15 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/10 bg-[#09090B]/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#09090B]/95 backdrop-blur-xl lg:hidden"
           >
-            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4">
+            <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6">
               {content.items.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/[0.05] hover:text-white"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-white/[0.05] hover:text-white"
                 >
                   {item.label}
                 </a>
@@ -171,7 +171,7 @@ export function Navbar({ lang, onToggleLang, content }: NavbarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-sm font-semibold text-sky-300"
+                className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-sky-400/30 bg-sky-500/10 px-4 py-2.5 text-sm font-semibold text-sky-300 sm:hidden"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>{content.githubCta}</span>
