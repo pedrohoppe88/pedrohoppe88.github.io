@@ -38,7 +38,7 @@ export function App() {
           <Hero lang={lang} content={content.hero} />
           <About content={content.about} />
           <Experience content={content.experience} />
-          <Projects lang={lang} content={content.projects} />
+          <Projects content={content.projects} />
           <Skills content={content.skills} />
           <Contact content={content.contact} footer={content.footer} />
         </main>

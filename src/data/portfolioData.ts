@@ -109,22 +109,6 @@ export interface PortfolioContent {
     subtitle: string;
     problemLabel: string;
     viewRepoLabel: string;
-    viewProfileLabel: string;
-    secondaryLabel: string;
-    githubExplorer: {
-      title: string;
-      subtitle: string;
-      loadButton: string;
-      hideButton: string;
-      loadingLabel: string;
-      errorLabel: string;
-      retryLabel: string;
-      emptyLabel: string;
-      updatedLabel: string;
-      starsLabel: string;
-      forkBadge: string;
-      noDescription: string;
-    };
     featured: FeaturedProject[];
   };
   skills: {
@@ -335,23 +319,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Repositórios em destaque no GitHub (pedrohoppe88) com métricas reais de benchmark, arquitetura multi-tenant e resiliência transacional.',
       problemLabel: 'Desafio & Solução',
       viewRepoLabel: 'Ver Repositório',
-      viewProfileLabel: 'Ver no GitHub',
-      secondaryLabel: 'Projeto Adicional',
-      githubExplorer: {
-        title: 'Outros Repositórios Públicos (GitHub API)',
-        subtitle:
-          'Listagem dinâmica consumida diretamente de api.github.com/users/pedrohoppe88/repos mantendo os projetos principais fixados acima.',
-        loadButton: 'Carregar outros repositórios do GitHub',
-        hideButton: 'Ocultar lista do GitHub',
-        loadingLabel: 'Consultando API pública do GitHub...',
-        errorLabel: 'Não foi possível consultar a API do GitHub neste momento (possível limite de requisições).',
-        retryLabel: 'Tentar novamente',
-        emptyLabel: 'Nenhum repositório público adicional encontrado.',
-        updatedLabel: 'Atualizado em',
-        starsLabel: 'estrelas',
-        forkBadge: 'Fork',
-        noDescription: 'Repositório público no perfil pedrohoppe88.',
-      },
       featured: [
         {
           id: 'perf-lab',
@@ -409,24 +376,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           repoUrl: 'https://github.com/pedrohoppe88/PayMentApi-Idempotencia',
           repoSlug: 'PayMentApi-Idempotencia',
           featured: true,
-        },
-        {
-          id: 'roleapp-pulsesm',
-          title: 'RoleApp / PulseSM',
-          subtitle: 'API Geoespacial com Check-ins & Gamificação',
-          badge: 'FastAPI + Geolocalização + XP',
-          badgeTone: 'sky',
-          problem: 'Validar presença geográfica real e engajar usuários com rankings municipais em tempo real.',
-          description:
-            'Backend em FastAPI e SQLite com autenticação JWT, geocodificação via Nominatim, rankings municipais e check-ins validados por geolocalização com gamificação (XP).',
-          highlights: [
-            'Autenticação stateless com tokens JWT',
-            'Geocodificação integrada via Nominatim (OpenStreetMap)',
-            'Validação de proximidade para check-ins e pontuação XP',
-          ],
-          tags: ['FastAPI', 'SQLite', 'JWT', 'Nominatim', 'Geolocalização'],
-          repoUrl: 'https://github.com/pedrohoppe88?tab=repositories',
-          featured: false,
         },
       ],
     },
@@ -489,10 +438,17 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
       education: [
         {
           id: 'amf-bsi',
-          title: 'Bacharelado em Sistemas de Informação',
+          title: 'Bacharelado em Sistemas de Informação (Em andamento)',
           institution: 'Antonio Meneghetti Faculdade (AMF)',
           kind: 'degree',
           detail: 'Formação superior em engenharia de software, banco de dados, arquitetura e gestão de TI.',
+        },
+        {
+          id: 'ads',
+          title: 'Análise e Desenvolvimento de Sistemas (Em andamento)',
+          institution: 'Graduação Tecnológica',
+          kind: 'degree',
+          detail: 'Formação voltada a engenharia de software, arquitetura de sistemas, bancos de dados e desenvolvimento full-stack.',
         },
         {
           id: 'ctism',
@@ -727,23 +683,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Pinned GitHub repositories (pedrohoppe88) showcasing real benchmark metrics, multi-tenant architecture, and transactional resilience.',
       problemLabel: 'Challenge & Architecture',
       viewRepoLabel: 'View Repository',
-      viewProfileLabel: 'View on GitHub',
-      secondaryLabel: 'Additional Project',
-      githubExplorer: {
-        title: 'More Public Repositories (GitHub API)',
-        subtitle:
-          'Live feed fetched from api.github.com/users/pedrohoppe88/repos while keeping the core projects pinned above.',
-        loadButton: 'Load more GitHub repositories',
-        hideButton: 'Hide GitHub list',
-        loadingLabel: 'Fetching public repositories from GitHub...',
-        errorLabel: 'Unable to reach the GitHub API right now (possible rate limit).',
-        retryLabel: 'Try again',
-        emptyLabel: 'No additional public repositories found.',
-        updatedLabel: 'Updated',
-        starsLabel: 'stars',
-        forkBadge: 'Fork',
-        noDescription: 'Public repository on pedrohoppe88.',
-      },
       featured: [
         {
           id: 'perf-lab',
@@ -801,24 +740,6 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           repoUrl: 'https://github.com/pedrohoppe88/PayMentApi-Idempotencia',
           repoSlug: 'PayMentApi-Idempotencia',
           featured: true,
-        },
-        {
-          id: 'roleapp-pulsesm',
-          title: 'RoleApp / PulseSM',
-          subtitle: 'Geospatial API with Check-ins & Gamification',
-          badge: 'FastAPI + Geolocation + XP',
-          badgeTone: 'sky',
-          problem: 'Verifying real-world presence and driving engagement via municipal rankings.',
-          description:
-            'FastAPI and SQLite backend featuring JWT authentication, Nominatim geocoding, municipal leaderboards, and geolocation-validated check-ins with XP gamification.',
-          highlights: [
-            'Stateless JWT authentication flow',
-            'Address geocoding via Nominatim',
-            'Proximity-validated check-ins and XP scoring',
-          ],
-          tags: ['FastAPI', 'SQLite', 'JWT', 'Nominatim', 'Geolocation'],
-          repoUrl: 'https://github.com/pedrohoppe88?tab=repositories',
-          featured: false,
         },
       ],
     },
@@ -885,6 +806,13 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           institution: 'Antonio Meneghetti Faculdade (AMF)',
           kind: 'degree',
           detail: 'Undergraduate degree covering software engineering, databases, architecture, and IT management.',
+        },
+        {
+          id: 'ads',
+          title: 'Systems Analysis and Development (In progress)',
+          institution: 'Undergraduate Degree',
+          kind: 'degree',
+          detail: 'Degree focused on software engineering, systems architecture, databases, and full-stack development.',
         },
         {
           id: 'ctism',
