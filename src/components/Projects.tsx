@@ -48,11 +48,16 @@ export function Projects({ content }: ProjectsProps) {
           titleId="projects-heading"
         />
 
-        {/* Pinned Top 3 Featured Projects */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        {/* Pinned Featured Projects */}
+        <div
+          className={`mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 ${
+            primaryProjects.length === 4 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
+          }`}
+        >
           {primaryProjects.map((project, index) => {
             const toneClass = BADGE_TONES[project.badgeTone ?? 'sky'];
-            const tabletSpan = index === 2 ? 'md:col-span-2 lg:col-span-1' : '';
+            const tabletSpan =
+              primaryProjects.length === 3 && index === 2 ? 'md:col-span-2 lg:col-span-1' : '';
             return (
               <motion.article
                 key={project.id}

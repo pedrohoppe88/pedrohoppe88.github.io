@@ -247,6 +247,28 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Atuação sólida entre suporte crítico, desenvolvimento de sistemas institucionais, garantia de qualidade automatizada e docência técnica.',
       items: [
         {
+          id: 'prof-temp',
+          role: 'Professor Temporário de Programação e Robótica',
+          company: 'Atuação Docente Temporária',
+          period: 'Experiência Docente Temporária',
+          location: 'Santa Maria, RS',
+          domain: 'Educação, Programação & Robótica',
+          summary:
+            'Docência temporária voltada ao ensino prático de lógica de programação, pensamento computacional e robótica educacional.',
+          bullets: [
+            'Planejamento e condução de aulas práticas de lógica de programação e algoritmos.',
+            'Atividades de robótica educacional, montagem de protótipos e integração com sensores.',
+            'Acompanhamento de turmas no desenvolvimento de projetos práticos e resolução de problemas.',
+          ],
+          stack: [
+            'Lógica de Programação',
+            'Algoritmos',
+            'Robótica Educacional',
+            'Prototipagem',
+            'Pensamento Computacional',
+          ],
+        },
+        {
           id: 'jet',
           role: 'Instrutor de Programação, Web e Robótica',
           company: 'Projeto JET',
@@ -375,6 +397,26 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           tags: ['Python', 'FastAPI', 'Concorrência', 'Idempotência', 'REST API'],
           repoUrl: 'https://github.com/pedrohoppe88/PayMentApi-Idempotencia',
           repoSlug: 'PayMentApi-Idempotencia',
+          featured: true,
+        },
+        {
+          id: 'qa-juice-shop',
+          title: 'QA Juice Shop Suite (API + E2E + k6)',
+          subtitle: 'Suíte Completa de QA, Segurança & Performance',
+          badge: '8/8 E2E no CI • 2 Bugs Reais (IDOR) • k6 + Grafana',
+          badgeTone: 'emerald',
+          problem:
+            'Validar API, fluxos E2E, segurança e resiliência sob carga/concorrência no OWASP Juice Shop.',
+          description:
+            'Suíte automatizada de testes para o OWASP Juice Shop reunindo validação de contratos REST com Postman/Newman, testes End-to-End em Cypress, testes de performance e concorrência com k6 + Prometheus/Grafana e pipelines independentes no GitHub Actions.',
+          highlights: [
+            '8/8 cenários E2E em Cypress aprovados localmente e no GitHub Actions',
+            'Testes de API (Newman) documentando vulnerabilidades reais (BUG-001 IDOR e BUG-002)',
+            'Perfis k6 (Smoke, Load, Stress até 150 VUs e Concorrência) com dashboards Grafana',
+          ],
+          tags: ['Cypress', 'Postman', 'Newman', 'k6', 'Grafana', 'Prometheus', 'Docker', 'GitHub Actions'],
+          repoUrl: 'https://github.com/pedrohoppe88/api-e2e-k6-juice-shop',
+          repoSlug: 'api-e2e-k6-juice-shop',
           featured: true,
         },
       ],
@@ -611,6 +653,28 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
         'Consistent track record spanning critical IT operations, institutional software engineering, automated QA, and technical instruction.',
       items: [
         {
+          id: 'prof-temp',
+          role: 'Temporary Programming & Robotics Teacher',
+          company: 'Temporary Teaching Role',
+          period: 'Temporary Teaching Experience',
+          location: 'Santa Maria, RS',
+          domain: 'Education, Programming & Robotics',
+          summary:
+            'Temporary teaching role focused on hands-on programming logic, computational thinking, and educational robotics.',
+          bullets: [
+            'Planning and delivering practical classes on programming logic and algorithms.',
+            'Educational robotics activities, prototype assembly, and sensor integration.',
+            'Guiding student teams through hands-on project development and problem solving.',
+          ],
+          stack: [
+            'Programming Logic',
+            'Algorithms',
+            'Educational Robotics',
+            'Prototyping',
+            'Computational Thinking',
+          ],
+        },
+        {
           id: 'jet',
           role: 'Programming, Web & Robotics Instructor',
           company: 'Projeto JET',
@@ -739,6 +803,26 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           tags: ['Python', 'FastAPI', 'Concurrency', 'Idempotency', 'REST API'],
           repoUrl: 'https://github.com/pedrohoppe88/PayMentApi-Idempotencia',
           repoSlug: 'PayMentApi-Idempotencia',
+          featured: true,
+        },
+        {
+          id: 'qa-juice-shop',
+          title: 'QA Juice Shop Suite (API + E2E + k6)',
+          subtitle: 'Full-Stack QA, Security & Performance Suite',
+          badge: '8/8 E2E in CI • 2 Real Bugs (IDOR) • k6 + Grafana',
+          badgeTone: 'emerald',
+          problem:
+            'Validating REST APIs, E2E user journeys, security flaws, and concurrency resilience on OWASP Juice Shop.',
+          description:
+            'Automated QA suite for OWASP Juice Shop combining REST contract testing with Postman/Newman, Cypress E2E automation, k6 load/stress/concurrency testing with Prometheus/Grafana, and independent GitHub Actions workflows.',
+          highlights: [
+            '8/8 Cypress E2E scenarios passing locally and on GitHub Actions CI',
+            'API tests (Newman) documenting real vulnerabilities (BUG-001 IDOR & BUG-002)',
+            'k6 profiles (Smoke, Load, Stress up to 150 VUs & Concurrency) with Grafana dashboards',
+          ],
+          tags: ['Cypress', 'Postman', 'Newman', 'k6', 'Grafana', 'Prometheus', 'Docker', 'GitHub Actions'],
+          repoUrl: 'https://github.com/pedrohoppe88/api-e2e-k6-juice-shop',
+          repoSlug: 'api-e2e-k6-juice-shop',
           featured: true,
         },
       ],
