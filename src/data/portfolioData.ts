@@ -520,6 +520,13 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           kind: 'certification',
           detail: 'Técnicas de projeto de testes, pirâmide de testes, gestão de defeitos e ciclo de vida QA.',
         },
+        {
+          id: 'ifrs-scrum',
+          title: 'SCRUM: Gerenciando Projetos de Software com Agilidade',
+          institution: 'Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul (IFRS)',
+          kind: 'certification',
+          detail: 'Gestão ágil de projetos de software, papéis do Scrum, sprints, backlog e cerimônias de entrega contínua.',
+        },
       ],
     },
     contact: {
@@ -925,6 +932,13 @@ export const PORTFOLIO_CONTENT: Record<Language, PortfolioContent> = {
           institution: 'Quality & Test Engineering',
           kind: 'certification',
           detail: 'Test design techniques, test pyramid strategy, defect management, and QA lifecycle.',
+        },
+        {
+          id: 'ifrs-scrum',
+          title: 'SCRUM: Managing Software Projects with Agility',
+          institution: 'Federal Institute of Rio Grande do Sul (IFRS)',
+          kind: 'certification',
+          detail: 'Agile software project management, Scrum roles, sprints, backlog prioritization, and continuous delivery ceremonies.',
         },
       ],
     },
